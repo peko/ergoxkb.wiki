@@ -8,4 +8,4 @@
 В ergoemacs клавиши перемещения расположины более удачно, на jkli и повторяют
 расположение обычных курсорных клавиш.
 
-[[img/ergoemacs-layout-us.jpg]]
+[[img/ergoemacs-layout-us.png]]
