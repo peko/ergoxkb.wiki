@@ -4,7 +4,7 @@
 
 *** Уровень (level)
 
-    Дополнительный слой, например с AltGr 
+    Дополнительный уровень, например с AltGr 
 
 *** Группа (group)
 
@@ -13,6 +13,47 @@
 
 *** Слой (overlay)
 
-    Слои часто используются на небольших клавиатурах, ноутбуках без numpad.
+    Дополнительный слой, часто используются на небольших клавиатурах, ноутбуках
+    без numpad. Низкоуровневый способ позволяющий "подменить" сканкоды
+    нажимаемых клавиш. Имеет ряд ограничений:
     
+    - У клавиатуры может быть только 2 оверлея
+    - У клавиши может быть только один дополнтиельный сканкод
+
+    Однако у данного метода есть приимуществo - он позволяет "обмануть"
+    приложения работающие со сканкодами и игнорирующие вышеприведенные методы.
+
+    Так например в sublime этот метод работает, а другие нет.
+    [[http://superuser.com/questions/801611/how-to-make-all-applications-respect-my-modified-xkb-layout][Обсуждение на stackoverflow]]
+
+#+BEGIN_SRC C
+
+// overlay switch definition
+partial xkb_compatibility "overlay1" {
+   interpret Overlay1_Enable {
+       action = SetControls(controls=overlay1);
+   };
+};
+
+// Bind alt to overlay switch
+partial modifier_keys
+xkb_symbols "caps_overlay1" {
+    key <CAPS> {
+        type[Group1] = "ONE_LEVEL",
+        symbols[Group1] = [ Overlay1_Enable ],
+        type[Group2] = "ONE_LEVEL",
+        symbols[Group2] = [ Overlay1_Enable ]
+    };
+};
+
+// Cursor movements
+partial alphanumeric_keys
+xkb_symbols "overlay1" {
+    key  <AD08> { overlay1 = <UP>   };
+    key  <AC07> { overlay1 = <LEFT> };
+    key  <AC08> { overlay1 = <DOWN> };
+    key  <AC09> { overlay1 = <RGHT> };
+};
+
+#+END_SRC 
     
